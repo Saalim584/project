@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #btn{
+            padding: 10px 20px;
+            display: block;
+            margin: 100px auto;
+            font-size: 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #fff;
+        }
+        body{
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <button type="button" id="btn">Click me — change color</button>
+    <script>
+        const btn = document.getElementById('btn');
+        const body = document.querySelector('body');
+        const colors = [
+            '#e74c3c', // red
+            '#2ecc71', // green
+            '#3498db', // blue
+            '#f1c40f', // yellow
+            '#9b59b6'  // purple
+        ];
+
+        function pickRandom(arr){
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        btn.addEventListener('click', () => {
+            const color = pickRandom(colors);
+            // set page background and button background for a simple demo
+            body.style.backgroundColor = color;
+            btn.style.backgroundColor = '#222';
+            btn.style.color = '#fff';
+        });
+    </script>
+</body>
+</html>
